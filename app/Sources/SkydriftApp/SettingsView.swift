@@ -2,7 +2,7 @@ import SkydriftClient
 import SkydriftCore
 import SwiftUI
 
-/// OpenSkyDiver preferences and model activity. Every control here changes something real, at once.
+/// OpenSkyDrive preferences and model activity. Every control here changes something real, at once.
 struct SettingsView: View {
     enum Pane: String, CaseIterable, Identifiable {
         case general = "General", voice = "Voice", models = "Models", logs = "Model Logs", overlay = "Safety", system = "System"
@@ -222,7 +222,7 @@ private struct ModelsPane: View {
 
     var body: some View {
         Card {
-            SettingRow(title: "Backup action model", note: "Used when a request needs more than local actions can handle.") {
+            SettingRow(title: "Service", note: "Starts on this Mac each time you launch.") {
                 SkyMenu("Service", selection: Binding(get: { state.brainID }, set: { state.select(brain: BrainCatalog.choice(id: $0)) }),
                         options: BrainCatalog.all.map { ($0.id, $0.name) })
             }
@@ -237,7 +237,7 @@ private struct ModelsPane: View {
                     }
                 }
             } else {
-                if state.brainChoice != BrainCatalog.local, !state.brainChoice.scripted {
+                if state.brainChoice.id != "ollama", !state.brainChoice.scripted {
                     SettingRow(title: "Model") {
                         TextField("Model", text: $model, prompt: Text(state.brainChoice.defaultModel))
                             .onSubmit { state.pick(model: model, for: state.brainChoice) }
@@ -261,7 +261,7 @@ private struct ModelsPane: View {
             }
         }
         Card {
-            SettingRow(title: "Use it from your own agent", note: "Copy a command, paste it in Terminal, then ask that agent to use OpenSkyDiver. It runs on the plan you already have.") {
+            SettingRow(title: "Use it from your own agent", note: "Copy a command, paste it in Terminal, then ask that agent to use OpenSkyDrive. It runs on the plan you already have.") {
                 HStack(spacing: Sky.Space.s) {
                     ForEach(BrainLaunch.Agent.allCases, id: \.self) { agent in
                         let command = BrainLaunch.mcpCommand(for: agent, install: install)
@@ -294,7 +294,7 @@ private struct OverlayPane: View {
         Card {
             DisclosureGroup("Advanced model settings", isExpanded: $showsAdvanced) {
                 VStack(alignment: .leading, spacing: Sky.Space.m) {
-                    SettingRow(title: "Decision model", note: "Checks that each step is safe, helps choose what to click, and filters out speech that is not for OpenSkyDiver.") {
+                    SettingRow(title: "Decision model", note: "Checks that each step is safe, helps choose what to click, and filters out speech that is not for OpenSkyDrive.") {
                         SkyMenu("Decision model", selection: Binding(get: { state.decider }, set: {
                             state.decider = $0
                             state.restartBrain()
@@ -353,7 +353,7 @@ private struct DecisionServerRow: View {
             }
             if state.deciderHealth == .notRunning, DecisionModel.startsWithCommand(state.deciderServer) {
                 CommandRow(command: DecisionModel.serverCommand)
-                Text("Run this in Terminal, in the OpenSkyDiver folder. Until it runs, the built-in rules decide.").font(Sky.small).foregroundStyle(Sky.ink2)
+                Text("Run this in Terminal, in the OpenSkyDrive folder. Until it runs, the built-in rules decide.").font(Sky.small).foregroundStyle(Sky.ink2)
             }
         }
         .task(id: Probe(server: state.deciderServer, attempt: attempt)) { await state.checkDecider() }
@@ -431,8 +431,8 @@ private struct SystemPane: View {
                 .frame(width: 240)
             }
             Hairline()
-            SettingRow(title: "Start the brain with OpenSkyDiver") {
-                Toggle("Start the brain with OpenSkyDiver", isOn: $state.autoStartBrain)
+            SettingRow(title: "Start the brain with OpenSkyDrive") {
+                Toggle("Start the brain with OpenSkyDrive", isOn: $state.autoStartBrain)
                     .toggleStyle(.switch).controlSize(.small).labelsHidden()
             }
             if let note = state.brainNote { Text(note).font(Sky.small).foregroundStyle(Sky.ink2) }

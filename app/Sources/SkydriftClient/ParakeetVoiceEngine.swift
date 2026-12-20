@@ -482,10 +482,10 @@ public final class ParakeetVoiceEngine: ObservableObject {
         refreshState()
     }
 
-    /// Decode provisional speech for the display or the timing gate when subscribed.
+    /// Show what was said so far, unless the model is busy or the utterance is
+    /// too long to keep up with. Failures are silent: the final one reports them.
     private func transcribePartial() {
-        guard onPartial != nil || onSpeechPreview != nil,
-              partial == nil, transcribing == 0, let models,
+        guard onPartial != nil, partial == nil, transcribing == 0, let models,
               let u = utterance, u.samples.count <= Self.maxPartialSamples else { return }
         let usesNano = version == .phononNano
         let step = usesNano ? VoiceAudio.chunk : models.earlybird == nil ? Self.partialStep : Self.earlybirdStep
@@ -531,10 +531,10 @@ public final class ParakeetVoiceEngine: ObservableObject {
                 && (sentPrediction == nil || self.utterance?.latestPartial == text)
             let words = text.split(whereSeparator: \.isWhitespace)
             let stablePrefix = zip(previousWords, words).prefix { $0.0 == $0.1 }.map { $0.1 }.joined(separator: " ")
-            let canPlan = words.count >= 2 && eligible && sentPrediction != text
+            let canPlan = eligible && sentPrediction != text
             let canGate = self.utterance?.confidentPreview == text && !stablePrefix.isEmpty
                 && self.utterance?.sentStablePrefix != stablePrefix
-            if u.deliberate, canPlan || canGate,
+            if u.deliberate, canPlan || canGate, words.count >= 2,
                case let focus = await u.focused.value, focus.role != "AXSecureTextField", !Task.isCancelled,
                self.utterance?.id == u.id, self.cancelEpoch == epoch {
                 if canPlan { self.utterance?.sentPrediction = text }
