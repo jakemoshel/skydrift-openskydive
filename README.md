@@ -73,7 +73,7 @@ Reopen Skydrift, use the English speech model, and select **Hold to talk**. Remo
 
 ## Run offline
 
-On first launch, choose **On this Mac**. Install and open Ollama, then download the vision model from setup. Download voice recognition in the permissions step if you want to speak offline. You can finish either download later in Settings. Once downloaded, voice and screenshot requests can use local models without an API key.
+OpenSkyDrive starts in **Kinglet** mode. Set up Phonon Nano and the local Kinglet server using the [local model setup](docs/decision-models.md#kinglet-2b-on-apple-silicon). The timing gate decides when a supported request is ready, Kinglet handles bounded screen decisions, and built-in rules check actions. Requests outside those capabilities end with a message.
 
 ## Use the plan you have
 

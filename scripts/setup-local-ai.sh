@@ -1,5 +1,5 @@
 #!/bin/sh
-# Download the optional local voice, timing and vision models without bundling weights.
+# Set up Phonon Nano, the timing gate and Kinglet without bundling weights.
 set -eu
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"

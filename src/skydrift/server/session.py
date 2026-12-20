@@ -1729,6 +1729,7 @@ class Session:
             return
         if (
             self._gate_speech(data, text, pid, frame) or data.get("gate_only") is True
+            or split_spec(self.cfg.provider)[0] == "none"
             or self._early_action is not None or (self._deliberate_preview and is_loopback(self.cfg.timing_gate_url))
         ):
             return

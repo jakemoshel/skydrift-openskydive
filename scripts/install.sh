@@ -110,7 +110,7 @@ END=$(date +%s)
 step "Ready in $((END - START)) s"
 if [ "$APP_BUILD" = 1 ]; then
   echo "    open app/build/OpenSkyDrive.app  the app starts its brain by itself"
-  echo "    Onboarding opens on the local model option. Start Ollama and download the vision model to use it offline."
+  echo "    For local voice and vision, run scripts/setup-local-ai.sh and follow docs/decision-models.md."
 fi
 echo "    make doctor                     check permissions and keys, with fixes in plain words"
 echo "    make brain                      run the brain by hand (for the CLI or another client)"

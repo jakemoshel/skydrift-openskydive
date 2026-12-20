@@ -197,17 +197,17 @@ Use the existing OpenDive checkout and Python environment to serve the cached Li
 PYTHONPATH=../opendive ../opendive/.venv/bin/python scripts/serve-kinglet.py
 ```
 
-In **Settings > Model**, select the local decision server and set its address to `http://127.0.0.1:8001?images=1`. For a terminal brain, set `SKYDRIFT_DECIDER='systemone:http://127.0.0.1:8001?images=1'`. Kinglet handles bounded decisions, including questions about screenshots. Keep a planner selected for tasks that need generated command sequences.
+For the app’s **Kinglet** mode, set `vision_decider` and `timing_gate_url` in `~/.config/skydrift/config.toml` as shown below. Kinglet handles bounded screen decisions and the app uses built-in rules to check actions. A terminal brain can use the same configuration with `--provider none --decider local`.
 
-### Use Nano and Kinglet together
+### Configure the local runtime
 
-Leave the normal local decision server at port 8000. To add Kinglet for vision while keeping Nano for text and risk checks, add this top-level field to `~/.config/skydrift/config.toml` and restart the brain:
+From a fresh checkout, run `scripts/setup-local-ai.sh`, then keep `scripts/run-local-ai.sh` running while using the app. Add these top-level fields to `~/.config/skydrift/config.toml` and restart the brain:
 
 ```toml
 vision_decider = "systemone:http://127.0.0.1:8001?images=1"
 timing_gate_url = "http://127.0.0.1:8001"
 ```
 
-With both servers running, a simple request such as “circle the Search button” uses the current Accessibility snapshot first. Nano can resolve an ambiguous name. Kinglet can use the screenshot to choose among the remaining controls. If the local route declines the request, the configured planner takes over. Skydrift drops a result if the displayed frame changed while the local model was deciding. Named circles use the local path on final speech without first starting a cloud preview.
+In Kinglet mode, a simple request such as “circle the Search button” uses the current Accessibility snapshot first. Kinglet can use the screenshot to choose among the remaining controls. If the local route declines the request, the app reports it. Skydrift drops a result if the displayed frame changed while the local model was deciding. Named circles use the local path on final speech without first starting a cloud preview.
 
-For a fresh checkout, run `scripts/setup-local-ai.sh` before `scripts/run-local-ai.sh`. The OpenDive timing checkpoint is a separate download from Kinglet's action weights. The timing endpoint decides only readiness. If it is unavailable, OpenSkyDrive waits for the final transcript. Phonon Nano, OpenDive model weights, and the Liquid AI backbone keep their upstream terms.
+The OpenDive timing checkpoint is a separate download from Kinglet's action weights. The timing endpoint decides only readiness. If it is unavailable, OpenSkyDrive waits for the final transcript. Phonon Nano, OpenDive model weights, and the Liquid AI backbone keep their upstream terms.

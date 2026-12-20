@@ -7,7 +7,7 @@ OpenSky is the macOS interface for a local voice-and-screen agent. The Swift app
 - On Apple Silicon with macOS 14 or later, install Apple's Command Line Tools, Git and Python 3.11+ or uv. From a local clone run `make app`, then launch `app/build/OpenSky.app`.
 - Start with `make brain-only` for Python work. Run `.venv/bin/python -m pytest -q` and `swift test --package-path app` for verification. A short local path avoids fixture shebang issues.
 - The source build is not notarized. Have the user grant Microphone, Screen Recording and Accessibility, and enter their own model key. Avoid changing global Gatekeeper settings.
-- For optional Phonon, the OpenDive timing gate and Kinglet, follow [decision-model setup](docs/decision-models.md#use-nano-and-kinglet-together). Keep model weights, API keys, local settings, and model transcripts out of the repository.
+- For optional Phonon, the OpenDive timing gate and Kinglet, follow [decision-model setup](docs/decision-models.md#configure-the-local-runtime). Keep model weights, API keys, local settings, and model transcripts out of the repository.
 - For early execution changes, verify model wait/ready responses, cancellation, stale-frame rejection, and that the final transcript does not replay a drawing.
 
 ## Language boundaries

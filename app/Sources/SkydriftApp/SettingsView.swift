@@ -237,7 +237,7 @@ private struct ModelsPane: View {
                     }
                 }
             } else {
-                if state.brainChoice.id != "ollama", !state.brainChoice.scripted {
+                if state.brainChoice != BrainCatalog.local, state.brainChoice.id != "ollama", !state.brainChoice.scripted {
                     SettingRow(title: "Model") {
                         TextField("Model", text: $model, prompt: Text(state.brainChoice.defaultModel))
                             .onSubmit { state.pick(model: model, for: state.brainChoice) }
